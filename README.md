@@ -24,7 +24,7 @@ Feature Engineering & Match-Grouped Split (train_and_evaluate.py)
   |-- Rolling form: runs_last_5_overs, wickets_last_5_overs
         |
         v
-Scikit-Learn Preprocessing + Random Forest Regressor Pipeline
+Scikit-Learn Preprocessing + Match-State Feature Engineering (features.py) + Ridge Regression Pipeline
         |
         v
 Serialized Model Artifact (ipl_score_pipeline.joblib)
@@ -37,24 +37,16 @@ CLI Inference & Forecast Output (predict.py -> outputs/sample_run.txt)
 
 ```text
 === TRAINING & EVALUATION ===
-Loaded dataset with shape: (6000, 15)
-Match-grouped split complete: 240 train matches, 60 test matches.
-Training Random Forest regression pipeline...
---------------------------------------------------
-Test MAE:  17.60 runs
-Test RMSE: 23.52 runs
-Test R2:   -0.3557
---------------------------------------------------
+Baseline -> MAE: 15.96 runs | R2: -0.0321
+---------------------------------------------
+Test MAE:  15.03 runs
+Test RMSE: 19.83 runs
+Test R2:   0.0363
+---------------------------------------------
 Saved trained pipeline artifact to 'ipl_score_pipeline.joblib'.
 
 === SAMPLE INFERENCE ===
-
-=== Live Match State ===
-Venue:           Eden Gardens
-Matchup:         Kolkata Knight Riders vs Royal Challengers Bangalore
-Score:           112/2 in 12.4 overs
-Last 5 Overs:    48 runs, 1 wickets
-Crease / Bowler: BB McCullum (54*) & non-striker (28) vs P Kumar
-========================
-Projected 1st Innings Total: 165 runs (164.96)
+Matchup: Kolkata Knight Riders vs Royal Challengers Bangalore at Eden Gardens
+Current State: 112/2 in 12.4 overs (Last 5: 48/1)
+Projected 1st Innings Total: 165 runs (165.19)
 ```
